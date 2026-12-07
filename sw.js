@@ -6,7 +6,7 @@ self.addEventListener('push', function (e) {
   try { j = e.data ? e.data.json() : {}; } catch (x) { j = { data: { body: e.data ? e.data.text() : '' } }; }
   var d = j.data || (j.notification) || j || {};
   var title = d.title || '悪人同盟', n = parseInt(d.badge, 10);
-  var jobs = [self.registration.showNotification(title, { body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || undefined, renotify: !!d.tag, data: { key: d.key || '', kind: d.kind || '' } })];
+  var jobs = [self.registration.showNotification(title, { body: d.body || '', icon: 'icon-e1-192.png', badge: 'icon-e1-192.png', tag: d.tag || undefined, renotify: !!d.tag, data: { key: d.key || '', kind: d.kind || '' } })];
   if (!isNaN(n) && self.navigator && self.navigator.setAppBadge) jobs.push(n > 0 ? self.navigator.setAppBadge(n) : self.navigator.clearAppBadge());
   e.waitUntil(Promise.all(jobs).catch(function () {}));
 });

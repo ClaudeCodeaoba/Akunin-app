@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>悪人同盟</title>
+<link rel="manifest" href="manifest-g1.webmanifest">
+<link rel="apple-touch-icon" href="icon-g1-180.png">
+<link rel="icon" href="icon-g1-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="悪人同盟">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+html,body{margin:0;height:100%;background:#0b0b0c;overflow:hidden}
+#app{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#fff}
+#ov{position:fixed;inset:0;z-index:10;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);padding:16px;font:16px/1.6 -apple-system,"Hiragino Sans",sans-serif}
+#ov[hidden]{display:none}
+#ov .c{width:100%;max-width:420px;background:#fff;border-radius:20px;padding:20px;margin-bottom:env(safe-area-inset-bottom);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#ov b{display:block;font-size:18px;margin-bottom:6px}#ov p{margin:0 0 14px;color:#3d4a44;font-size:14px}
+#ov .a{display:grid;grid-template-columns:1fr 1fr;gap:10px}#ov button{min-height:50px;border-radius:14px;font:inherit;font-weight:800;border:1.5px solid #d9e8de;background:#fff;color:#111}
+#ov .y{background:#06c755;border-color:#06c755;color:#fff}
+#err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;color:#fff;font:15px/1.7 -apple-system,sans-serif;padding:24px;text-align:center}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<iframe id="app" title="悪人同盟" allow="geolocation; camera; clipboard-read; clipboard-write; web-share"></iframe>
+<div id="ov" hidden role="dialog" aria-label="通知の許可"><div class="c"><b>通知を受け取る</b><p>「許可」を押すと、iPhoneの確認が出ます。そこでも「許可」を押してください。</p><div class="a"><button type="button" id="ovN">やめる</button><button type="button" class="y" id="ovY">許可</button></div></div></div>
+<div id="err"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>
